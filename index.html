@@ -1,0 +1,1865 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TIC 9.º Ano — Hub de Aprendizagem</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      .font-display {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- HEADER SYSTEM -->
+    <header id="global-header" class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white shadow-lg relative z-20">
+      <div class="max-w-7xl mx-auto px-4 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-md">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+          </div>
+          <div class="text-center sm:text-left">
+            <h1 class="text-xl sm:text-2xl font-bold font-display tracking-tight leading-tight">TIC 9.º Ano</h1>
+            <p class="text-[10px] sm:text-xs text-white/80 font-medium tracking-wide">Plataforma Digital de Estudo & Preparação</p>
+          </div>
+        </div>
+
+        <!-- NAV BUTTONS -->
+        <nav class="flex flex-wrap justify-center gap-1 bg-white/10 p-1 rounded-2xl backdrop-blur-md border border-white/10">
+          <button onclick="switchTab('home')" id="tab-home" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white text-indigo-900 shadow-sm">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Início
+          </button>
+          <button onclick="switchTab('study')" id="tab-study" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-white hover:bg-white/10">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Teoria
+          </button>
+          <button onclick="switchTab('sims')" id="tab-sims" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-white hover:bg-white/10">
+            <i data-lucide="cpu" class="w-4 h-4"></i> Simulações
+          </button>
+          <button onclick="switchTab('quizzes')" id="tab-quizzes" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-white hover:bg-white/10">
+            <i data-lucide="award" class="w-4 h-4"></i> Testes
+          </button>
+          <button onclick="switchTab('resources')" id="tab-resources" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-white hover:bg-white/10">
+            <i data-lucide="search" class="w-4 h-4"></i> Pesquisa
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MOBILE BOTTOM NAV BAR -->
+    <div class="sm:hidden fixed bottom-4 left-4 right-4 bg-slate-900/90 backdrop-blur-lg rounded-2xl p-2.5 flex justify-around items-center border border-white/10 shadow-2xl z-40">
+      <button onclick="switchTab('home')" id="mob-tab-home" class="flex flex-col items-center gap-1 text-amber-400">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span class="text-[9px] font-bold">Início</span>
+      </button>
+      <button onclick="switchTab('study')" id="mob-tab-study" class="flex flex-col items-center gap-1 text-slate-400">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span class="text-[9px] font-bold">Teoria</span>
+      </button>
+      <button onclick="switchTab('sims')" id="mob-tab-sims" class="flex flex-col items-center gap-1 text-slate-400">
+        <i data-lucide="cpu" class="w-5 h-5"></i>
+        <span class="text-[9px] font-bold">Sims</span>
+      </button>
+      <button onclick="switchTab('quizzes')" id="mob-tab-quizzes" class="flex flex-col items-center gap-1 text-slate-400">
+        <i data-lucide="award" class="w-5 h-5"></i>
+        <span class="text-[9px] font-bold">Testes</span>
+      </button>
+      <button onclick="switchTab('resources')" id="mob-tab-resources" class="flex flex-col items-center gap-1 text-slate-400">
+        <i data-lucide="search" class="w-5 h-5"></i>
+        <span class="text-[9px] font-bold">Pesquisa</span>
+      </button>
+    </div>
+
+    <!-- DYNAMIC ADVICE RIBBON -->
+    <div class="bg-amber-100 border-b border-amber-200">
+      <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-amber-850">
+        <div class="flex items-center gap-2 font-medium">
+          <span class="bg-amber-400 text-slate-950 font-extrabold px-2 py-0.5 rounded-full select-none text-[10px] tracking-wide uppercase">Dica do Dia</span>
+          <span id="advice-text">Carregando dica inteligente de estudo de redes...</span>
+        </div>
+        <button onclick="generateRandomTip()" class="text-amber-600 hover:text-amber-800 transition" title="Mudar dica">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN GRID CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 md:p-8 pb-24 sm:pb-8">
+
+      <!-- ==================== HOME VIEW ==================== -->
+      <section id="view-home" class="space-y-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold font-display text-slate-900 tracking-tight flex items-center gap-2">
+            <span>👋 Olá! Bem-vindo ao teu Hub de Aprendizagem</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 max-w-3xl leading-relaxed">
+            Esta plataforma interativa de TIC foi desenhada especificamente de acordo com as <strong>Aprendizagens Essenciais do 9.º Ano</strong>. 
+            Aqui podes explorar conteúdos teóricos, simular o desenvolvimento e segurança de apps na prática e autoavaliar-te com questionários de preparação.
+          </p>
+
+          <!-- GLOBAL STATE PROFILE BAR -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
+            <div class="bg-slate-50 p-4 rounded-2xl flex items-center gap-3">
+              <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600">
+                <i data-lucide="bookmark-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Matérias Concluídas</p>
+                <p id="stats-lessons" class="text-lg font-bold text-slate-900">0 de 8</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl flex items-center gap-3">
+              <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Média de Testes</p>
+                <p id="stats-quizzes" class="text-lg font-bold text-slate-900">0%</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl flex items-center gap-3">
+              <div class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-[10px] text-slate-355 font-bold uppercase tracking-wider">Nível de Progresso</p>
+                <p id="stats-level" class="text-sm font-bold text-emerald-600">Iniciante das TIC</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CORE DOMAINS MATRIX -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold font-display text-slate-900 flex items-center gap-2">
+            <i data-lucide="book-marked" class="w-5 h-5 text-indigo-500"></i> Domínios de Estudo Curriculares
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Domain 1 -->
+            <div class="bg-white border border-slate-100 p-5 rounded-3xl shadow-sm flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="w-10 h-10 bg-emerald-50 text-emerald-500 rounded-2xl flex items-center justify-center text-xl font-bold">🛡️</div>
+                <h4 class="text-sm font-bold text-slate-900 leading-snug">Segurança, Responsabilidade e Respeito</h4>
+                <p class="text-[11px] text-slate-500 leading-normal">Definição de privacidade, segurança móvel, tecnologias emergentes e direitos de autor.</p>
+              </div>
+              <button onclick="gotoStudyDomain(1)" class="mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold text-indigo-600 hover:text-indigo-800 transition flex items-center justify-between">
+                <span>Estudar este Domínio</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <!-- Domain 2 -->
+            <div class="bg-white border border-slate-100 p-5 rounded-3xl shadow-sm flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="w-10 h-10 bg-sky-50 text-sky-500 rounded-2xl flex items-center justify-center text-xl font-bold">🔍</div>
+                <h4 class="text-sm font-bold text-slate-900 leading-snug">Investigar e Pesquisar</h4>
+                <p class="text-[11px] text-slate-500 leading-normal">Métodos de pesquisa avançada, análise crítica de fontes de dados e combate à desinformação.</p>
+              </div>
+              <button onclick="gotoStudyDomain(2)" class="mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold text-indigo-600 hover:text-indigo-800 transition flex items-center justify-between">
+                <span>Estudar este Domínio</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <!-- Domain 3 -->
+            <div class="bg-white border border-slate-100 p-5 rounded-3xl shadow-sm flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="w-10 h-10 bg-purple-50 text-purple-500 rounded-2xl flex items-center justify-center text-xl font-bold">🤝</div>
+                <h4 class="text-sm font-bold text-slate-900 leading-snug">Colaborar e Comunicar</h4>
+                <p class="text-[11px] text-slate-500 leading-normal">Ferramentas de comunicação síncrona/assíncrona, trabalho de equipa e netiqueta.</p>
+              </div>
+              <button onclick="gotoStudyDomain(3)" class="mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold text-indigo-600 hover:text-indigo-800 transition flex items-center justify-between">
+                <span>Estudar este Domínio</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <!-- Domain 4 -->
+            <div class="bg-white border border-slate-100 p-5 rounded-3xl shadow-sm flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="w-10 h-10 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center text-xl font-bold">💡</div>
+                <h4 class="text-sm font-bold text-slate-900 leading-snug">Criar e Inovar</h4>
+                <p class="text-[11px] text-slate-500 leading-normal">Algoritmia, programação de aplicações móveis, Internet das Coisas e visualização de dados.</p>
+              </div>
+              <button onclick="gotoStudyDomain(4)" class="mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold text-indigo-600 hover:text-indigo-800 transition flex items-center justify-between">
+                <span>Estudar este Domínio</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STUDY VIEW ==================== -->
+      <section id="view-study" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Sidebar Index column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-lg font-bold font-display text-slate-950 flex items-center gap-2">
+              <i data-lucide="book-open" class="w-5 h-5 text-indigo-500"></i> Sumários de Matéria
+            </h3>
+            <p class="text-xs text-slate-400">Seleciona o sumário curricular para ler as notas.</p>
+          </div>
+
+          <div id="lessons-sidebar-list" class="space-y-2 max-h-[500px] overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Detailed Lesson Content component -->
+        <div class="lg:col-span-8 space-y-6">
+          <div id="lesson-detail-card" class="bg-white border border-slate-100 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm relative overflow-hidden">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SIMULATIONS VIEW ==================== -->
+      <section id="view-sims" class="hidden space-y-8">
+        <div class="space-y-1 text-left">
+          <h2 class="text-xl sm:text-2xl font-bold font-display text-slate-950">Simulações Curriculares Práticas</h2>
+          <p class="text-xs text-slate-500 max-w-xl">
+            Experimenta o papel de programador de aplicações, auditor de segurança móvel ou investigador de desinformação.
+          </p>
+        </div>
+
+        <!-- Sims Tabs selector -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-2 bg-slate-100 rounded-3xl border border-slate-200/50">
+          <button id="btn-simtab-prog" onclick="switchSimTab('prog')" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 font-medium bg-white text-indigo-600 shadow-md">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+            <span class="text-left">
+              <span class="text-sm font-bold block leading-normal">Algoritmia e Motores</span>
+              <span class="text-[11px] opacity-75">Sensores e Blocos Lógicos</span>
+            </span>
+          </button>
+          
+          <button id="btn-simtab-perm" onclick="switchSimTab('perm')" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 font-medium text-slate-600 hover:bg-white/50">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+            <span class="text-left">
+              <span class="text-sm font-bold block leading-normal">Auditor de Privacidade</span>
+              <span class="text-[11px] opacity-75">Configurar Permissões de Apps</span>
+            </span>
+          </button>
+
+          <button id="btn-simtab-news" onclick="switchSimTab('news')" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 font-medium text-slate-600 hover:bg-white/50">
+            <i data-lucide="search" class="w-5 h-5"></i>
+            <span class="text-left">
+              <span class="text-sm font-bold block leading-normal">Investigador de Fontes</span>
+              <span class="text-[11px] opacity-75">Caçador de Fake News e Viés</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Active Simulation Content Area -->
+        <div id="sim-main-box" class="bg-white border border-slate-100 rounded-3xl p-6 md:p-8 shadow-sm">
+          <!-- Loaded dynamically based on active tab -->
+        </div>
+      </section>
+
+      <!-- ==================== QUIZZES VIEW ==================== -->
+      <section id="view-quizzes" class="hidden space-y-6">
+        <!-- Dynamic Quiz state loader -->
+        <div id="quizzes-hub-body" class="space-y-6">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- ==================== PESQUISA VIEW ==================== -->
+      <section id="view-resources" class="hidden space-y-8">
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">Ferramentas de Escrita e Investigação</h2>
+          <p class="text-xs text-slate-500 max-w-2xl leading-relaxed">
+            Aprende a formular referências de obras bibliográficas e estuda os termos pedidos nas Aprendizagens Essenciais do 9.º Ano.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Col: APA Reference generator -->
+          <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-slate-150 space-y-4 shadow-sm">
+            <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+              <i data-lucide="bookmark-check" class="w-5 h-5 text-indigo-500"></i>
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Gerador de Referências Bibliográficas (APA)</h3>
+                <p class="text-[10px] text-slate-400">Cria saídas de citações éticas que dão crédito a fontes.</p>
+              </div>
+            </div>
+
+            <div class="space-y-3.5 text-xs">
+              <div class="grid grid-cols-3 gap-3">
+                <div class="col-span-2 space-y-1">
+                  <label for="input-author" class="font-semibold text-slate-600">Autor (Sobrenome, Iniciais)</label>
+                  <input id="input-author" type="text" placeholder="ex: Silva, J. A." oninput="updateCitation()" class="w-full bg-slate-50 p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 mt-1" />
+                </div>
+                <div class="space-y-1">
+                  <label for="input-year" class="font-semibold text-slate-600">Ano</label>
+                  <input id="input-year" type="text" placeholder="ex: 2026" oninput="updateCitation()" class="w-full bg-slate-50 p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 mt-1" />
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label for="input-title" class="font-semibold text-slate-600">Título do Sumário / Página</label>
+                <input id="input-title" type="text" placeholder="ex: Algoritmia e Cibersegurança Escolar" oninput="updateCitation()" class="w-full bg-slate-50 p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 mt-1" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label for="input-site" class="font-semibold text-slate-600">Site da Publicação</label>
+                  <input id="input-site" type="text" placeholder="ex: Direção Geral da Educação" oninput="updateCitation()" class="w-full bg-slate-50 p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 mt-1" />
+                </div>
+                <div class="space-y-1">
+                  <label for="input-url" class="font-semibold text-slate-600">URL Digital</label>
+                  <input id="input-url" type="text" placeholder="ex: https://site-tic.pt/notas" oninput="updateCitation()" class="w-full bg-slate-50 p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 mt-1" />
+                </div>
+              </div>
+            </div>
+
+            <!-- APA Citation display and copy helper -->
+            <div id="citation-rendered-container" class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-3 hidden">
+              <div class="flex justify-between items-center text-[10px] font-mono text-slate-400 font-bold">
+                <span>PRÉ-VISUALIZAÇÃO FORMATO APA:</span>
+                <button onclick="copyCitationToClipboard()" class="text-indigo-600 hover:opacity-80 transition flex items-center gap-1">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+                </button>
+              </div>
+              <p id="citation-result-text" class="text-xs text-slate-700 italic break-all bg-white border p-3 rounded-xl">
+                <!-- output here -->
+              </p>
+              <span id="citation-copied-toast" class="text-[10px] text-emerald-500 font-bold hidden block">
+                ✓ Copiado para a área de transferência!
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Col: Glossary of terms search -->
+          <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-slate-150 space-y-4 shadow-sm">
+            <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+              <i data-lucide="search" class="w-5 h-5 text-indigo-500"></i>
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Glossário de Termos de Exame de TIC</h3>
+                <p class="text-[10px] text-slate-400">Pesquisa conceitos-chave exigidos na matriz escolar.</p>
+              </div>
+            </div>
+
+            <div class="relative">
+              <input id="glossary-search" type="text" oninput="renderGlossary()" placeholder="Pesquisa por termo ou palavra-chave (ex: sensor, ética)..." class="w-full bg-slate-50 p-3 pl-10 rounded-xl text-xs border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-4"></i>
+            </div>
+
+            <div id="glossary-results" class="space-y-3.5 max-h-[290px] overflow-y-auto pr-1">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER LICENSE -->
+    <footer id="global-footer" class="bg-white border-t border-slate-150 py-6 text-center text-xs text-slate-400 mt-auto pb-24 sm:pb-6">
+      <div class="max-w-7xl mx-auto px-4 space-y-1 text-[11px]">
+        <p>© 2026 Direções Curriculares TIC — Desenvolvido em sintonia com as Aprendizagens Essenciais 9.º Ano.</p>
+        <p class="flex justify-center items-center gap-1.5 flex-wrap">
+          <span>🛡️ Ética, Investigação, Colaboração, Inovação.</span>
+          <span>•</span>
+          <span class="text-indigo-650 font-semibold">Licenciado sob Creative Commons CC BY-NC-SA 4.0</span>
+        </p>
+      </div>
+    </footer>
+
+    <!-- ==============================================
+         CORE JAVASCRIPT SYSTEM (State, rendering, actions)
+         ============================================== -->
+    <script>
+      // ----------------- STATIC DATA -----------------
+      const STUDY_TIPS = [
+        "Evite usar a mesma palavra-passe em sites diferentes! Um gestor de chaves ajuda a manter contas seguras.",
+        "No Google, podes usar aspas \"termo\" para pesquisar uma expressão exata sem resultados dispersos.",
+        "As licenças Creative Commons permitem partilhar conteúdos de forma legal indicando os devidos créditos (BY).",
+        "As aplicações móveis reagem a eventos (clique no ecrã, rotação do telefone ou alteração de GPS).",
+        "A georreferenciação em fotos móveis insere dados ocultos chamados metadados EXIF. Tem cuidado ao partilhá-las!",
+        "Escrever tudo em letras maiúsculas em chats ou emails equivale a gritar. Respeita a Netiqueta!"
+      ];
+
+      const GLOSSARY_TERMS = [
+        { term: "Acelerómetro", definition: "Sensor físico do smartphone que mede a aceleração, detetando inclinações e abanões." },
+        { term: "Atuador", definition: "Componente físico que converte energia elétrica em ações mecânicas ou visuais (motor, LED ou altifalante)." },
+        { term: "Comunicação Síncrona", definition: "Interação digital que decorre em tempo real (ex: videochamada, chat ao vivo)." },
+        { term: "Comunicação Assíncrona", definition: "Interação que ocorre com desfasamento de tempo (ex: correio eletrónico, comentários)." },
+        { term: "Copyright", definition: "Direitos exclusivos reservados ao autor de uma obra inteligente. Implica proibição de livre cópia comercial." },
+        { term: "Creative Commons", definition: "Conjunto de licenças públicas flexíveis que autorizam o uso de trabalhos de forma gratuita sob condições definidas." },
+        { term: "EXIF (Metadados)", definition: "Metadados invisíveis ocultos num ficheiro fotográfico que guardam dados técnicos (modelo, GPS, hora, flash)." },
+        { term: "Fake News", definition: "Desinformação deliberada com intuito de mentir, gerar lucros publicitários ou manipular convicções sociais." },
+        { term: "Georreferenciação", definition: "Atribuição de coordenadas geográficas (GPS) a bens digitais, fotos ou locais físicos rápidos." },
+        { term: "Netiqueta", definition: "Regras informais de conduta e educação aplicáveis à convivência cívica e pacífica na Internet." },
+        { term: "Plágio", definition: "Apresentar ideias, códigos ou textos alheios como próprios sem referenciar devidamente o autor original." },
+        { term: "Sensor", definition: "Hardware de um dispositivo digital que recolhe valores físicos do ambiente (luz, calor, som, proximidade)." },
+        { term: "Variável", definition: "Elemento de armazenamento em programação para guardar valores temporários mutáveis durante a corrida do código." }
+      ];
+
+      const DOMAINS = [
+        { id: 1, title: "Segurança, Responsabilidade e Respeito", emoji: "🛡️" },
+        { id: 2, title: "Investigar e Pesquisar", emoji: "🔍" },
+        { id: 3, title: "Colaborar e Comunicar", emoji: "🤝" },
+        { id: 4, title: "Criar e Inovar", emoji: "💡" }
+      ];
+
+      const LESSONS = [
+        {
+          id: "l1_seguranca_moveis",
+          domainId: 1,
+          title: "Segurança em Dispositivos Móveis",
+          shortDescription: "Aprende a proteger o teu smartphone, evitar riscos em redes Wi-Fi públicas e selecionar apps com segurança.",
+          emoji: "📱",
+          content: [
+            {
+              sectionTitle: "1. Riscos de Acesso em Redes Públicas",
+              paragraphs: [
+                "Os smartphones estão constantemente ligados à Internet. Quando te ligas a uma rede Wi-Fi gratuita no café, aeroporto ou escola, deves ter o máximo cuidado. Estas redes públicas e abertas podem ser monitorizadas por atacantes que interceptam os teus dados pessoais, palavras-passe e conversas.",
+                "Para te protegeres, evita aceder a contas bancárias ou realizar compras ligado a redes públicas. Se necessário, utiliza sempre uma ligação de rede privada virtual (VPN) para encriptar o tráfego."
+              ],
+              tips: [
+                "Mantém o Wi-Fi e o Bluetooth desativados quando não precisares deles.",
+                "Prefere usar os teus dados móveis (4G/5G) em vez de redes públicas sem palavra-passe."
+              ]
+            },
+            {
+              sectionTitle: "2. Instalação Segura de Aplicações",
+              paragraphs: [
+                "A principal regra de segurança para smartphones é instalar apenas aplicações vindas de lojas oficiais (Google Play Store para Android ou App Store para iOS). Aplicações obtidas em sites de terceiros (ficheiros APK) têm alta probabilidade de conter vírus ou malware.",
+                "Mas atenção: mesmo nas lojas oficiais, deves ler as opiniões de outros utilizadores, verificar quem é o programador oficial e analisar a quantidade de transferências antes de clicar em instalar."
+              ],
+              conceptChecks: [
+                {
+                  id: "cc_chk1",
+                  question: "Qual é o procedimento mais seguro ao instalar uma nova app no teu telemóvel?",
+                  options: [
+                    "Transferir o ficheiro APK de um fórum recomendado por amigos com ofertas gratuitas.",
+                    "Instalar da loja oficial de aplicações, analisando críticas de utilizadores e autorizações requeridas.",
+                    "Desativar o antivírus móvel para facilitar a instalação rápida."
+                  ],
+                  correctAnswer: 1,
+                  explanation: "As lojas oficiais aplicam filtros de segurança, mas ainda assim deves verificar críticas e as permissões de acesso da própria aplicação para evitar abusos de dados."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "l1_privacidade",
+          domainId: 1,
+          title: "Privacidade e Configuração do Dispositivo",
+          shortDescription: "Compreende como as apps usam a tua localização, câmara e microfone, e assume o controlo dos teus dados.",
+          emoji: "🔒",
+          content: [
+            {
+              sectionTitle: "1. O Perigo das Permissões Excessivas",
+              paragraphs: [
+                "Sempre que instalas uma aplicação, ela solicita autorização para aceder a recursos do teu smartphone. Por exemplo, um jogo de carros precisa de aceder aos teus contactos ou à tua câmara? Claramente não!",
+                "Esta verificação de critérios de seleção é fundamental. Aceder em demasia ao teu microfone, contactos ou ficheiros pessoais constitui um risco severo para a tua privacidade e segurança."
+              ],
+              tips: [
+                "Faz uma auditoria periódica às definições do telemóvel: Definições > Privacidade > Gestor de Permissões.",
+                "Escolha sempre 'Apenas durante o uso da aplicação' para permissões críticas de localização."
+              ]
+            },
+            {
+              sectionTitle: "2. Georreferenciação e Metadados",
+              paragraphs: [
+                "A georreferenciação em tempo real permite que aplicações de mapas te guiem, mas também cria um diário exato de todos os locais onde vais. Além disso, quando tiras uma fotografia com a localização ativada, as coordenadas GPS são guardadas nos metadados da imagem (dados EXIF). Ao partilhares a foto online, podes estar a revelar onde moras ou onde estudas."
+              ],
+              conceptChecks: [
+                {
+                  id: "cc_chk2",
+                  question: "O que são metadados de georreferenciação numa fotografia tirada pelo telemóvel?",
+                  options: [
+                    "Efeitos visuais aplicados para melhorar as cores da imagem.",
+                    "Informações invisíveis ocultas na imagem que contêm a data, hora e coordenadas geográficas exatas de onde foi tirada.",
+                    "O nome da marca e fornecedor do sensor fotográfico."
+                  ],
+                  correctAnswer: 1,
+                  explanation: "Os metadados (como dados EXIF) guardam informações espaciais de GPS. Partilhar estas fotos sem limpar os metadados pode revelar a tua localização física a estranhos."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "l1_direitos_autor",
+          domainId: 1,
+          title: "Direitos de Autor e Licenciamento",
+          shortDescription: "Aprende a diferença entre Copyright e Creative Commons para poder usar e partilhar recursos legais.",
+          emoji: "⚖️",
+          content: [
+            {
+              sectionTitle: "1. O que é o Direito de Autor (Copyright)?",
+              paragraphs: [
+                "Qualquer obra intelectual criada (texto, música, vídeo, foto, código informática) está automaticamente protegida por Direitos de Autor. Isto significa que não podes simplesmente copiar uma imagem do Google Imagens e usá-la no site da tua escola sem autorização prévia, sob pena de estares a violar a propriedade intelectual do criador original.",
+                "O plágio e a pirataria digital são infrações graves de ética e de lei em ambientes digitais."
+              ]
+            },
+            {
+              sectionTitle: "2. As Licenças Creative Commons (CC)",
+              paragraphs: [
+                "Para facilitar a partilha e criação, muitos autores usam as licenças Creative Commons (CC). Estas licenças permitem que uses as obras gratuitamente sob certas condições, identificadas por símbolos fáceis de ler:",
+                "• BY (Atribuição): Deves dar os créditos ao autor original.",
+                "• NC (Não Comercial): Não podes usar para ganhar dinheiro.",
+                "• ND (Sem Derivações): Não podes alterar a obra de forma alguma.",
+                "• SA (Partilha Igual): Deves licenciar o teu novo produto sob a mesma licença do original."
+              ],
+              tips: [
+                "Quando procuras fotos, usa filtros de pesquisa como 'Licenças Creative Commons' ou bancos de imagem grátis como Unsplash e Pixabay.",
+                "Lembra-te de referenciar sempre o autor, mesmo em trabalhos escolares!"
+              ],
+              conceptChecks: [
+                {
+                  id: "cc_chk3",
+                  question: "Se vires uma imagem online com uma licença 'CC BY-NC', o que podes fazer?",
+                  options: [
+                    "Usar a imagem livremente no teu negócio próprio e vendê-la.",
+                    "Usar a imagem num trabalho escolar, desde que indiques quem é o autor original e não tenhas lucro com ela.",
+                    "Mudar os tons da imagem, assinar com o teu nome e publicá-la."
+                  ],
+                  correctAnswer: 1,
+                  explanation: "BY-NC exige a Atribuição (BY) do autor original e proíbe a utilização Comercial (NC). O trabalho escolar é não comercial, pelo que é permitido dadas as referidas menções."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "l1_tech_emergentes",
+          domainId: 1,
+          title: "Tecnologias Emergentes e Sociedade",
+          shortDescription: "Explora o impacto da Inteligência Artificial, Realidade Virtual e Aumentada no nosso dia a dia.",
+          emoji: "🤖",
+          content: [
+            {
+              sectionTitle: "1. Inteligência Artificial (IA)",
+              paragraphs: [
+                "A Inteligência Artificial já faz parte do teu quotidiano através de algoritmos de recomendação no YouTube, tradutores automáticos eficazes e assistentes virtuais de voz. A IA baseia-se na análise de milhões de dados para tomar decisões inteligentes e prever ações.",
+                "Isto traz grandes vantagens, como diagnósticos médicos rápidos, mas também desafios de ética: pode haver a criação de preconceitos em algoritmos (bias), eliminação de certos postos de trabalho e a proliferação das chamadas 'Deepfakes' (vídeos e vozes clonadas falsas)."
+              ]
+            },
+            {
+              sectionTitle: "2. Realidade Virtual (RV) e Aumentada (RA)",
+              paragraphs: [
+                "A Realidade Virtual (VR) mergulha-te num ambiente físico inteiramente simulado por computador através de óculos especiais.",
+                "Já a Realidade Aumentada (AR) sobrepõe elementos digitais (gráficos, 3D) por cima da câmara do teu mundo real físico em tempo real. Ambientes mistos oferecem excelentes oportunidades na educação médica e na engenharia civil!"
+              ],
+              conceptChecks: [
+                {
+                  id: "cc_chk4",
+                  question: "Qual é a principal diferença entre Realidade Virtual (RV) e Realidade Aumentada (RA)?",
+                  options: [
+                    "A RV projeta elementos virtuais no mundo real visível, enquanto a RA funciona apenas sem ecrã.",
+                    "A RV isola o utilizador num ambiente simulado imersivo; a RA adiciona elementos virtuais no topo do ambiente real.",
+                    "Não há diferença técnica, são nomenclaturas comerciais idênticas."
+                  ],
+                  correctAnswer: 1,
+                  explanation: "A RV simula um mundo inteiramente novo (completa imersão), enquanto a RA mistura o mundo real com projeções adicionais virtuais através de lentes ou câmaras."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "l2_pesquisa",
+          domainId: 2,
+          title: "Estratégias de Investigação e Pesquisa Eficaz",
+          shortDescription: "Domina as técnicas que os profissionais usam para encontrar qualquer coisa de forma rápida através do Google.",
+          emoji: "🎯",
+          content: [
+            {
+              sectionTitle: "1. Definir Palavras-Chave e Objetivos",
+              paragraphs: [
+                "Pesquisar eletronicamente não é apenas escrever perguntas em linguagem coloquial. Para seres eficaz, deves identificar os termos centrais (palavras-chave) necessários ao teu projeto.",
+                "Por exemplo, em vez de procurar 'quais foram as coisas que o eustáquio andou a inventar para a informática?', deves procurar especificando os termos-chave mais significativos: 'Eustáquio informática invenções'."
+              ]
+            },
+            {
+              sectionTitle: "2. Operadores de Pesquisa do Google",
+              paragraphs: [
+                "Podes usar ferramentas avançadas para filtrar resultados indesejados diretamente na barra de pesquisa do Google:",
+                "• Aspas \"termo exato\": Procura a frase na ordem exata indicada.",
+                "• Sinal de Menos -termo: Retira todos os resultados que contenham essa palavra indesejada (ex: virus -biologia para vírus de computador).",
+                "• site:dominio: Limita a pesquisa a um site específico (ex: inteligência artificial site:gov.pt).",
+                "• filetype:extensao: Filtra os resultados pelo formato de ficheiro desejado (ex: diretrizes TIC filetype:pdf)."
+              ],
+              tips: [
+                "Fórmula questões simples que segmentem o tema de estudo.",
+                "Utilize o filtro por data para obter apenas dados atualizados e pertinentes sobre tecnologias inovadoras."
+              ],
+              conceptChecks: [
+                {
+                  id: "cc_chk5",
+                  question: "Se quiseres pesquisar faturas em formato PDF no site oficial do governo português, que termos de pesquisa deves usar?",
+                  options: [
+                    "faturas pdf site governo nacional",
+                    "faturas filetype:pdf site:gov.pt",
+                    "procurar faturas apenas governamentais em pdf"
+                  ],
+                  correctAnswer: 1,
+                  explanation: "Os filtros estruturados 'filetype:pdf' e 'site:gov.pt' forçam o motor de pesquisa a devolver apenas ficheiros PDF originados de domínios públicos de Portugal."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "l2_credibilidade_fontes",
+          domainId: 2,
+          title: "Análise Crítica e Credibilidade de Fontes",
+          shortDescription: "Aprende a detetar desinformação e boatos online avaliando criticamente os sites que visitas.",
+          emoji: "🔎",
+          content: [
+            {
+              sectionTitle: "1. Como Avaliar Crítica de Fontes",
+              paragraphs: [
+                "Nem tudo o que está na Internet é real. Para saberes se um texto digital é credível, deves aplicar métodos de verificação baseados em perguntas cruciais:",
+                "• Quem é o autor? Ele é perito na matéria? Há uma instituição fidedigna a apoiar a página?",
+                "• Qual é a data de publicação? A informação está obsoleta e ultrapassada?",
+                "• A informação é fundamentada? Apresenta referências, hiperligações e fontes sólidas de dados científicos?",
+                "• O site tem anúncios excessivos, aspetos de clickbait sensacionalistas ou erros sistemáticos de ortografia?"
+              ],
+              tips: [
+                "Cruza sempre as informações! Se uma notícia bombástica aparece apenas num site desconhecido e nenhum jornal de referência a noticia, o mais provável é ser falsa."
+              ]
+            },
+            {
+              sectionTitle: "2. Detetar Fake News",
+              paragraphs: [
+                "As Fake News (notícias falsas) são estruturadas de forma deliberada com o objetivo de obter visualizações fáceis (lucro publicitário) ou manipular a opinião pública.",
+                "Muitas vezes usam fotos antigas descontextualizadas ou títulos exagerados para desencadear reações emocionais fortes. Como estudante e cidadão interveniente, deves contrariar a propagação de mentiras online."
+              ],
+              conceptChecks: [
+                {
+                  id: "cc_chk6",
+                  question: "Qual deste critérios indica que um site científico online tem grande probabilidade de ser credível?",
+                  options: [
+                    "Possuir títulos enormes a vermelho, com exclamações, afirmando que a ciência tradicional mente aos cidadãos.",
+                    "Apresentar autoria clara de investigadores associados a universidades, data recente de atualização e lista de fontes bibliográficas.",
+                    "Ter milhares de partilhas em fóruns informais de redes sociais."
+                  ],
+                  correctAnswer: 1,
+                  explanation: "Autoria académica identificada, citações e listagem clara de bibliografias são os pilares de credibilidade estruturada da escrita científica digital."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "l3_comunicar",
+          domainId: 3,
+          title: "Modelos de Colaboração e Netiqueta",
+          shortDescription: "Desenvolve competências digitais para trabalhar em equipa online com respeito e eficácia.",
+          emoji: "💬",
+          content: [
+            {
+              sectionTitle: "1. Comunicação Síncrona vs. Assíncrona",
+              paragraphs: [
+                "No trabalho à distância ou escolar colaborativo, utilizas dois métodos centrais:",
+                "• Comunicação Síncrona: Ocorre em tempo real. Os intervenientes estão ligados ao mesmo tempo (ex: videochamadas, canais de chat dinâmicos).",
+                "• Comunicação Assíncrona: Ocorre com desfasamento temporal. Não exige resposta imediata (ex: correio eletrónico, comentários em documentos partilhados, fóruns virtuais).",
+                "Saber selecionar o meio mais adequado ao ritmo de trabalho é excelente para manter a produtividade do grupo."
+              ]
+            },
+            {
+              sectionTitle: "2. Regras de Conduta e Netiqueta",
+              paragraphs: [
+                "A Netiqueta é o conjunto de regras de etiqueta e civismo aplicadas ao uso da Internet e de meios eletrónicos:",
+                "• Evita escrever em letras maiúsculas! CAIXA ALTA EXPRESSA QUE ESTÁS A GRITAR.",
+                "• Não propagues boatos, agressões virtuais ou discursos de ódio (Ciberbullying).",
+                "• Respeita a privacidade dos outros: nunca publiques fotos de colegas seus sem consentimento expresso."
+              ],
+              conceptChecks: [
+                {
+                  id: "cc_chk7",
+                  question: "Qual das opções representa uma boa prática de Netiqueta num e-mail formal?",
+                  options: [
+                    "Escrever tudo em maiúsculas com gírias rápidas para mostrar proximidade.",
+                    "Indicar um assunto explícito do que se trata, usar saudação cordial, manter coerência gramatical e assinar no final.",
+                    "Enviar um link simples sem qualquer mensagem em anexo."
+                  ],
+                  correctAnswer: 1,
+                  explanation: "Um assunto claro e uma estrutura de e-mail cuidada facilitam o trabalho de leitura assíncrona com respeito e profissionalismo mútuo."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "l4_programacao",
+          domainId: 4,
+          title: "Programação de Aplicações Móveis",
+          shortDescription: "Compreende a lógica de programação por blocos, eventos, variáveis e sensores usados em apps do quotidiano.",
+          emoji: "⚡",
+          content: [
+            {
+              sectionTitle: "1. Programação Baseada em Eventos",
+              paragraphs: [
+                "As aplicações para dispositivos móveis são baseadas em eventos. Ao contrário de uma receita linear, a app fica 'à escuta' de interações do utilizador no ecrã tátil ou de sinais físicos recebidos pelos sensores do telemóvel.",
+                "Exemplos de eventos:",
+                "• Quando o utilizador clica no Botão1",
+                "• Quando o sensor acelerómetro do telemóvel for abanado",
+                "• Quando a localização GPS assinalar uma nova zona física"
+              ]
+            },
+            {
+              sectionTitle: "2. Variáveis, Condições e Ciclos",
+              paragraphs: [
+                "Para estruturar códigos de aplicações computacionais robustos, aplicamos conceitos transversais de algoritmia:",
+                "• Variáveis: Caixas virtuais na memória para guardar dados temporários (ex: pontos obtidos num jogo, nome do utilizador).",
+                "• Estruturas Condicionais (Se... Então): Tomadas de decisão lógicas (ex: SE a palavra-passe estiver correta, ENTÃO abre; CASO CONTRÁRIO mostra erro).",
+                "• Ciclos de Repetição: Repetir instruções para evitar escrever o mesmo código várias vezes."
+              ],
+              conceptChecks: [
+                {
+                  id: "cc_chk8",
+                  question: "Na lógica de programação, qual é o papel de uma estrutura 'Se ... Então / Caso Contrário' (If/Else)?",
+                  options: [
+                    "Guardar permanentemente o nome e a fotografia de perfil do utilizador na nuvem.",
+                    "Avaliar uma expressão lógica e correr instruções diferentes dependendo se for Verdadeira ou Falsa.",
+                    "Terminar imediatamente a aplicação de forma forçada."
+                  ],
+                  correctAnswer: 1,
+                  explanation: "Trata-se de uma estrutura condicional que ramifica o fluxo lógico do software com base num teste, permitindo tomar decisões lógicas estruturadas."
+                }
+              ]
+            }
+          ]
+        }
+      ];
+
+      const QUIZZES = [
+        {
+          id: "q_seguranca",
+          domainId: 1,
+          title: "Segurança, Responsabilidade e Respeito",
+          description: "Avalia os teus conhecimentos em privacidade, permissões do telemóvel, copyright e tecnologias do futuro.",
+          emoji: "🛡️",
+          questions: [
+            {
+              question: "Estás ligado a uma rede Wi-Fi pública aberta num café. Que ação deves evitar fazer?",
+              options: [
+                "Ver vídeos de gatinhos no YouTube.",
+                "Fazer compras online, inserindo dados bancários ou do cartão de crédito.",
+                "Verificar o horário dos transportes públicos locais."
+              ],
+              correctIndex: 1,
+              explanation: "Redes públicas abertas não têm encriptação nativa robusta. Um atacante ligado à mesma rede pode intercetar os teus dados de pagamento e roubar as tuas credenciais."
+            },
+            {
+              question: "Uma aplicação simples de 'Lanterna' que instalaste pede acesso à tua lista de Contactos e à tua Localização GPS. Como deves agir?",
+              options: [
+                "Permitir tudo, caso contrário a lanterna pode não brilhar com a mesma intensidade.",
+                "Rejeitar de imediato as permissões e ponderar desinstalar a app, pois não há uma justificação funcional.",
+                "Permitir apenas enquanto uso, pois ajuda a orientar o raio de luz a norte."
+              ],
+              correctIndex: 1,
+              explanation: "As permissões devem ser adequadas à função da app. Uma lanterna só precisa do hardware da câmara. Pedir contactos e localização indica espionagem de dados (spyware)."
+            },
+            {
+              question: "Ao partilhares uma fotografia tua online contendo dados de georreferenciação ativos, o que pode acontecer?",
+              options: [
+                "A foto obtém maior qualidade visual instantaneamente no ecrã.",
+                "Qualquer utilizador pode decodificar os metadados da foto e descobrir as coordenadas geográficas exatas.",
+                "A imagem é guardada de forma automática com direitos de autor Creative Commons BY-ND."
+              ],
+              correctIndex: 1,
+              explanation: "A georreferenciação insere metadados num arquivo (EXIF). Qualquer pessoa pode extrair estes dados e mapear onde estavas."
+            }
+          ]
+        },
+        {
+          id: "q_pesquisa",
+          domainId: 2,
+          title: "Investigar e Pesquisar na Internet",
+          description: "Será que consegues filtrar dados inúteis, usar operadores Google avançados e desmascarar Fake News?",
+          emoji: "🔍",
+          questions: [
+            {
+              question: "Queres procurar exatamente o termo 'inteligência artificial na medicina' no motor de busca, evitando sinónimos desordenados. Como escreves?",
+              options: [
+                "inteligência artificial + medicina",
+                "\"inteligência artificial na medicina\"",
+                "procurar[inteligência artificial na medicina]"
+              ],
+              correctIndex: 1,
+              explanation: "O uso de aspas (\" \") instrui os algoritmos do motor de busca a encontrarem apenas as páginas que contêm exatamente a frase escrita naqueles termos precisos."
+            },
+            {
+              question: "O operador do Google 'site:gov.pt' serve para quê?",
+              options: [
+                "Indicar ao browser para registar um novo site pessoal do governo.",
+                "Limitar todos os resultados de pesquisa apenas a páginas alojadas sob o domínio governamental português '.gov.pt'.",
+                "Testar a velocidade de ligação a servidores públicos de Lisboa."
+              ],
+              correctIndex: 1,
+              explanation: "O operador 'site:' seguido duma extensão ou domínio limita toda a listagem de resultados a esse endereço selecionado."
+            }
+          ]
+        },
+        {
+          id: "q_colaborar",
+          domainId: 3,
+          title: "Colaborar e Comunicar em Rede",
+          description: "Comunicação formal e informal, comportamento em fóruns digitais e o conceito de Netiqueta nas TIC.",
+          emoji: "🤝",
+          questions: [
+            {
+              question: "Um e-mail enviado ao Diretor de Turma a solicitar uma justificação de falta exige que tipo de comunicação?",
+              options: [
+                "Informal com abreviações de chat (ex: 'oi ssor, kero justifikar a falta ok? lol').",
+                "Formal, estruturada com um assunto objetivo, linguagem explícita e saudações profissionais corretas.",
+                "Imagens e memes divertidos para tornar o assunto leve."
+              ],
+              correctIndex: 1,
+              explanation: "Emails institucionais exigem rigor gramatical, clareza no assunto e saudações formais para garantir o devido respeito administrativo."
+            },
+            {
+              question: "Na Internet, o que significa quando alguém comenta uma mensagem inteiramente escrita em LETRAS MAIÚSCULAS?",
+              options: [
+                "Que a pessoa está a usar um computador com o ecrã mais brilhante do mercado.",
+                "Equivale a gritar na cara duma pessoa, sendo considerado falta de educação e violação da Netiqueta.",
+                "Mostra extremo orgulho académico e validação científica inovadora."
+              ],
+              correctIndex: 1,
+              explanation: "A escrita em caixas altas (letra maiúscula) é entendida em todo o mundo digital como um grito verbal agressivo."
+            }
+          ]
+        },
+        {
+          id: "q_criar_inovar",
+          domainId: 4,
+          title: "Criar, Inovar e Programação",
+          description: "Lógica de programação de aplicações móveis, pensamento computacional e Internet das Coisas (IoT).",
+          emoji: "💡",
+          questions: [
+            {
+              question: "Ao desenhar uma app móvel por blocos, que tipo de elemento de programação representa 'Quando o BotãoMúsica for clicado'?",
+              options: [
+                "Uma Variável de Texto estática na memória.",
+                "Um Evento (ações que despoletam uma resposta do programa).",
+                "Um Ciclo infinito que consome bateria."
+              ],
+              correctIndex: 1,
+              explanation: "Programas em dispositivos móveis correm sob eventos. Quando ocorre um clique, o sistema operativo deteta a ação e corre imediatamente as instruções em bloco associadas."
+            },
+            {
+              question: "Se quiseres guardar os pontos num jogo de telemóvel para ir aumentando de 1 em 1, deves criar:",
+              options: [
+                "Uma Variável numérica criada e gerida na memória do programa.",
+                "Um sensor acelerómetro de movimento real.",
+                "Uma licença Creative Commons BY-ND."
+              ],
+              correctIndex: 0,
+              explanation: "As variáveis servem para guardar informações que podem mudar durante a execução do programa, como pontuações, nomes ou estados."
+            }
+          ]
+        }
+      ];
+
+      // ----------------- CHALLENGES / APP / SIM STATE -----------------
+      const CODE_CHALLENGES = [
+        {
+          id: 'ch_temp',
+          title: "Missão 1: Alarme Térmico Inteligente (IoT)",
+          description: "Cria um algoritmo para monitorizar o sensor de temperatura do smartphone e, se estiver demasiado quente (>32ºC), fazer soar um alarme e pintar o ecrã de vermelho.",
+          targetObjective: "Ordena: detetar alteração de temperatura -> avaliar se >32ºC -> soar o alarme -> pintar ecrã.",
+          solutionSequence: ['b_evt_temp', 'b_cond_high', 'b_act_alarm', 'b_act_screen'],
+          successMessage: "Excelente! Montaste o algoritmo de IoT com sucesso. O sensor deteta o calor (>32ºC), o processador avalia a condição e os atuadores disparam os avisos!"
+        },
+        {
+          id: 'ch_shake',
+          title: "Missão 2: Alarme Antirroubo por Movimento",
+          description: "Cria uma rotina de segurança que reaja ao movimento do telefone (abanar) para enviar uma notificação de perigo e disparar um SMS de emergência.",
+          targetObjective: "Ordena: detetar abanar -> verificar se há movimento -> notificar perigo -> enviar SMS com GPS.",
+          solutionSequence: ['b_evt_shake', 'b_cond_shake', 'b_act_notif', 'b_act_sms'],
+          successMessage: "Fantástico! O acelerómetro integrado deteta o abanar físico, que desencadeia a notificação síncrona e a mensagem com metadados GPS!"
+        }
+      ];
+
+      const AVAILABLE_BLOCKS = [
+        { id: 'b_evt_temp', text: 'Quando SENSOR_TEMPERATURA mudar', color: 'bg-indigo-600 font-mono text-white' },
+        { id: 'b_evt_shake', text: 'Quando SENSOR_MOVIMENTO abanar', color: 'bg-indigo-600 font-mono text-white' },
+        { id: 'b_cond_high', text: 'Se Temperatura > 32 ºC então:', color: 'bg-amber-500 font-mono text-slate-950 font-medium' },
+        { id: 'b_cond_shake', text: 'Se Movimento detetado então:', color: 'bg-amber-500 font-mono text-slate-950 font-medium' },
+        { id: 'b_act_alarm', text: 'Reproduzir Alarme Sonoro (Atuador)', color: 'bg-rose-500 font-mono text-white' },
+        { id: 'b_act_notif', text: 'Enviar Notificação "Cuidado! Calor Extremo"', color: 'bg-rose-500 font-mono text-white' },
+        { id: 'b_act_screen', text: 'Mudar Cor do Ecrã para Vermelho', color: 'bg-rose-500 font-mono text-white' },
+        { id: 'b_act_sms', text: 'Enviar SMS de emergência com coordenadas GPS', color: 'bg-rose-600 font-mono text-white' }
+      ];
+
+      const SIMULATED_APPS = [
+        {
+          id: 'app_flashlight',
+          name: "Lanterna Rápida Grátis",
+          category: "Utilidade",
+          emoji: "🔦",
+          description: "Esta aplicação alega ativar o flash LED traseiro do teu telemóvel de forma ultra-brilhante.",
+          iconBg: 'bg-yellow-100 text-yellow-600',
+          permissions: [
+            { key: 'camera', label: "Acesso à Câmara / Flash", isDangerous: false, warningText: "" },
+            { key: 'contacts', label: "Ler Lista de Contactos", isDangerous: true, warningText: "Perigo! Uma lanterna não necessita ler os teus contactos pessoais. Isto serve para revender agendas!" },
+            { key: 'location', label: "Localização GPS (Sempre)", isDangerous: true, warningText: "Alerta! Rastrear a localização GPS para uma lanterna é abusivo." }
+          ]
+        },
+        {
+          id: 'app_calculator',
+          name: "Calculadora Ultra Pro",
+          category: "Educação / Matemática",
+          emoji: "🧮",
+          description: "Uma calculadora elegante com funções científicas avançadas e gráficos em tempo real.",
+          iconBg: 'bg-blue-100 text-blue-600',
+          permissions: [
+            { key: 'sms', label: "Ler e Enviar SMS", isDangerous: true, warningText: "Risco! Aplicações maliciosas pedem SMS para roubar códigos 2FA bancários." },
+            { key: 'mic', label: "Acesso ao Microfone", isDangerous: true, warningText: "Cuidado! Uma calculadora não precisa gravar áudio. Isso permite escuta de conversas." }
+          ]
+        }
+      ];
+
+      const SIMULATED_NEWS = [
+        {
+          id: 'n_1',
+          title: "⚠️ ALERTA: Alface cura a Gripe de forma imediata! Os médicos escondem o segredo!!!",
+          summary: "Uma substância secreta encontrada na alface hidropónica destrói qualquer vírus respiratório em 3 segundos. Cientistas recomendam comer 4 alfaces inteiras por hora.",
+          author: "Autor Desconhecido (Partilhado num grupo de chat)",
+          url: "www.verdades-ocultas.net/alface-milagre",
+          citations: "Nenhuma (Apenas diz 'cientistas de confiança provaram').",
+          excessiveAds: true,
+          type: 'fake',
+          critique: "Sinais óbvios de FAKE NEWS: Título sensacionalista, ausência de fontes ou cientistas creditados, endereço obscuro (.net) e apelo ao pânico."
+        },
+        {
+          id: 'n_2',
+          title: "Relatório de Saúde: O Impacto da Inteligência Artificial nos Diagnósticos Médicos Portugueses",
+          summary: "As novas ferramentas de inteligência artificial permitiram reduzir em 40% o tempo necessário para identificar anomalias em exames de TAC no Hospital de São João.",
+          author: "Dra. Helena Fernandes, Investigadora da Universidade do Porto",
+          url: "https://www.up.pt/noticias/saude-ia-diagnostico-2026",
+          citations: "Análise baseada no estudo publicado no Journal of Medical Systems (2025).",
+          excessiveAds: false,
+          type: 'credible',
+          critique: "Artigo CREDÍVEL: Autor perito identificado de instituição pública, dados estatísticos referenciados e domínio seguro gov/up.pt."
+        }
+      ];
+
+      // ----------------- DYNAMIC APPLICATION STATE -----------------
+      let currentTab = 'home';
+      let readLessons = [];
+      let quizScores = {};
+      let activeLessonId = 'l1_seguranca_moveis';
+
+      // Simulation specific states
+      let activeSimTab = 'prog';
+      let activeChallengeIdx = 0;
+      let workspaceBlocks = [];
+      let currentPermAppIdx = 0;
+      let allowedPerms = [];
+      let appChecked = false;
+      let currentNewsIdx = 0;
+      let newsChecked = false;
+      let newsFeedbackText = '';
+
+      // Quiz specific states
+      let activeQuizId = null;
+      let currentQuestionIdx = 0;
+      let selectedOptionIdx = null;
+      let answerConfirmed = false;
+      let correctAnswersCount = 0;
+
+      // ----------------- SYSTEM INITIALIZATION -----------------
+      window.addEventListener('DOMContentLoaded', () => {
+        loadProgress();
+        generateRandomTip();
+        renderSidebarLessons();
+        renderActiveLesson();
+        renderSimulations();
+        renderQuizzesHub();
+        renderGlossary();
+        updateCitation();
+        
+        // Initialize Lucide Icons initial call
+        lucide.createIcons();
+      });
+
+      // ----------------- LOCALSTORAGE PROGRESS HANDLERS -----------------
+      function loadProgress() {
+        try {
+          const savedRead = localStorage.getItem('tic_standalone_read');
+          const savedScores = localStorage.getItem('tic_standalone_scores');
+          if (savedRead) readLessons = JSON.parse(savedRead);
+          if (savedScores) quizScores = JSON.parse(savedScores);
+        } catch (e) {
+          console.error(e);
+        }
+        updateGlobalStats();
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem('tic_standalone_read', JSON.stringify(readLessons));
+          localStorage.setItem('tic_standalone_scores', JSON.stringify(quizScores));
+        } catch (e) {
+          console.error(e);
+        }
+        updateGlobalStats();
+      }
+
+      function updateGlobalStats() {
+        document.getElementById('stats-lessons').innerText = `${readLessons.length} de ${LESSONS.length}`;
+        
+        const scores = Object.values(quizScores);
+        const avg = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+        document.getElementById('stats-quizzes').innerText = `${avg}%`;
+
+        let level = 'Iniciante das TIC';
+        const progressSum = readLessons.length + scores.length;
+        if (progressSum >= 10 && avg >= 80) {
+          level = 'Mestre Digital';
+        } else if (progressSum >= 5) {
+          level = 'Técnico Intermédio';
+        }
+        document.getElementById('stats-level').innerText = level;
+      }
+
+      // ----------------- NAVIGATION -----------------
+      function switchTab(tabId) {
+        currentTab = tabId;
+        const tabs = ['home', 'study', 'sims', 'quizzes', 'resources'];
+        tabs.forEach(t => {
+          const btn = document.getElementById(`tab-${t}`);
+          const mobBtn = document.getElementById(`mob-tab-${t}`);
+          const section = document.getElementById(`view-${t}`);
+          
+          if (t === tabId) {
+            btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white text-indigo-900 shadow-sm";
+            if (mobBtn) mobBtn.className = "flex flex-col items-center gap-1 text-amber-400";
+            section.classList.remove('hidden');
+          } else {
+            btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-white hover:bg-white/10";
+            if (mobBtn) mobBtn.className = "flex flex-col items-center gap-1 text-slate-400";
+            section.classList.add('hidden');
+          }
+        });
+        
+        // Re-align layouts dynamically
+        if (tabId === 'study') {
+          renderSidebarLessons();
+          renderActiveLesson();
+        } else if (tabId === 'sims') {
+          renderSimulations();
+        } else if (tabId === 'quizzes') {
+          renderQuizzesHub();
+        }
+        
+        lucide.createIcons();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function gotoStudyDomain(domainId) {
+        const firstInDomain = LESSONS.find(l => l.domainId === domainId);
+        if (firstInDomain) {
+          activeLessonId = firstInDomain.id;
+        }
+        switchTab('study');
+      }
+
+      // ----------------- RIBBON ADVICE -----------------
+      function generateRandomTip() {
+        const tip = STUDY_TIPS[Math.floor(Math.random() * STUDY_TIPS.length)];
+        document.getElementById('advice-text').innerText = tip;
+      }
+
+      // ----------------- LESSONS / STUDY MODULE -----------------
+      function renderSidebarLessons() {
+        const container = document.getElementById('lessons-sidebar-list');
+        container.innerHTML = LESSONS.map(lesson => {
+          const isSelected = lesson.id === activeLessonId;
+          const isLida = readLessons.includes(lesson.id);
+          
+          return `
+            <button onclick="selectLesson('${lesson.id}')" class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${
+              isSelected 
+                ? 'bg-indigo-50 border-indigo-200 text-indigo-900 shadow-sm' 
+                : 'bg-white border-slate-100 hover:bg-slate-50 text-slate-700'
+            }">
+              <div class="flex items-center gap-3">
+                <span class="text-lg bg-slate-100 p-2 rounded-xl">${lesson.emoji}</span>
+                <div class="text-left">
+                  <h4 class="text-xs font-bold leading-snug">${lesson.title}</h4>
+                  <p class="text-[10px] leading-none mt-1 text-slate-400">Domínio #${lesson.domainId}</p>
+                </div>
+              </div>
+              ${isLida ? '<i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>' : ''}
+            </button>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
+      function selectLesson(id) {
+        activeLessonId = id;
+        renderSidebarLessons();
+        renderActiveLesson();
+      }
+
+      function renderActiveLesson() {
+        const lesson = LESSONS.find(l => l.id === activeLessonId);
+        const container = document.getElementById('lesson-detail-card');
+        if (!lesson) return;
+
+        const isLida = readLessons.includes(lesson.id);
+
+        let sectionsHTML = lesson.content.map((sec, sIdx) => {
+          let tipsHTML = '';
+          if (sec.tips) {
+            tipsHTML = `
+              <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100/30 space-y-1.5 mt-3">
+                <span class="text-[10px] uppercase font-bold text-indigo-600 tracking-wider">💡 Conselhos Úteis:</span>
+                <ul class="space-y-1 text-xs">
+                  ${sec.tips.map(t => `<li class="text-slate-600">• ${t}</li>`).join('')}
+                </ul>
+              </div>
+            `;
+          }
+
+          let checksHTML = '';
+          if (sec.conceptChecks) {
+            checksHTML = sec.conceptChecks.map((chk, cIdx) => {
+              const checkKey = `${lesson.id}_s${sIdx}_c${cIdx}`;
+              return `
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-105 space-y-3.5 mt-4">
+                  <span class="bg-amber-500/10 text-amber-600 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Verificação de Conceito</span>
+                  <p class="text-xs font-bold text-slate-900">${chk.question}</p>
+                  <div class="space-y-2">
+                    ${chk.options.map((opt, oIdx) => `
+                      <button id="opt-${checkKey}-${oIdx}" onclick="verifyConceptCheck('${checkKey}', ${oIdx}, ${chk.correctAnswer}, '${chk.explanation.replace(/'/g, "\\'")}')" class="w-full text-left p-3 rounded-lg text-xs leading-normal border border-slate-200 bg-white hover:bg-slate-100 transition">
+                        ${opt}
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div id="feedback-${checkKey}" class="hidden p-3 rounded-xl text-xs"></div>
+                </div>
+              `;
+            }).join('');
+          }
+
+          return `
+            <div class="space-y-3 pt-4 border-t border-slate-100 first:border-none first:pt-0">
+              <h4 class="text-sm font-bold text-slate-900">${sec.sectionTitle}</h4>
+              ${sec.paragraphs.map(p => `<p class="leading-relaxed text-xs sm:text-sm text-slate-650">${p}</p>`).join('')}
+              ${tipsHTML}
+              ${checksHTML}
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sidebar-100 pb-5">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${lesson.emoji}</span>
+                <span class="text-xs text-indigo-500 font-bold uppercase tracking-wider font-mono">Domínio ${lesson.domainId}</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-905 mt-1">${lesson.title}</h3>
+            </div>
+            <button onclick="toggleLessonReadStatus('${lesson.id}')" class="text-xs font-bold px-5 py-3 rounded-2xl transition-all shadow-sm flex items-center gap-1.5 ${
+              isLida 
+                ? 'bg-emerald-50 text-emerald-600 border border-emerald-500/30' 
+                : 'bg-indigo-650 hover:bg-indigo-705 text-white shadow-indigo-100'
+            }">
+              ${isLida ? '<i data-lucide="check-circle" class="w-4 h-4"></i> Conclído' : 'Marcar como Lido'}
+            </button>
+          </div>
+
+          <div class="space-y-6 mt-4">
+            ${sectionsHTML}
+          </div>
+        `;
+        
+        lucide.createIcons();
+      }
+
+      function toggleLessonReadStatus(id) {
+        if (readLessons.includes(id)) {
+          readLessons = readLessons.filter(l => l !== id);
+        } else {
+          readLessons.push(id);
+        }
+        saveProgress();
+        renderSidebarLessons();
+        renderActiveLesson();
+      }
+
+      function verifyConceptCheck(key, selectedIdx, correctIdx, explanation) {
+        const feedbackDiv = document.getElementById(`feedback-${key}`);
+        
+        // Block options clicking
+        const lesson = LESSONS.find(l => l.id === activeLessonId);
+        lesson.content.forEach((sec, sIdx) => {
+          if (sec.conceptChecks) {
+            sec.conceptChecks.forEach((chk, cIdx) => {
+              if (`${lesson.id}_s${sIdx}_c${cIdx}` === key) {
+                chk.options.forEach((opt, oIdx) => {
+                  const btn = document.getElementById(`opt-${key}-${oIdx}`);
+                  btn.disabled = true;
+                  if (oIdx === correctIdx) {
+                    btn.className = "w-full text-left p-3 rounded-lg text-xs leading-normal border border-emerald-500 bg-emerald-50 text-emerald-800 font-medium";
+                  } else if (oIdx === selectedIdx) {
+                    btn.className = "w-full text-left p-3 rounded-lg text-xs leading-normal border border-rose-450 bg-rose-50 text-rose-800";
+                  } else {
+                    btn.className = "w-full text-left p-3 rounded-lg text-xs leading-normal border border-slate-100 bg-white opacity-40";
+                  }
+                });
+              }
+            });
+          }
+        });
+
+        const isCorrect = selectedIdx === correctIdx;
+        feedbackDiv.classList.remove('hidden');
+        if (isCorrect) {
+          feedbackDiv.className = "p-3 rounded-xl text-xs bg-emerald-50 text-emerald-805 border border-emerald-100 mt-3";
+          feedbackDiv.innerHTML = `<strong>Correto!</strong> ${explanation}`;
+        } else {
+          feedbackDiv.className = "p-3 rounded-xl text-xs bg-rose-50 text-rose-805 border border-rose-100 mt-3";
+          feedbackDiv.innerHTML = `<strong>Incorreto.</strong> ${explanation}`;
+        }
+      }
+
+      // ----------------- SIMULATIONS -----------------
+      function switchSimTab(tabId) {
+        activeSimTab = tabId;
+        const tabs = ['prog', 'perm', 'news'];
+        tabs.forEach(t => {
+          const btn = document.getElementById(`btn-simtab-${t}`);
+          if (t === tabId) {
+            btn.className = "flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 font-medium bg-white text-indigo-600 shadow-md";
+          } else {
+            btn.className = "flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 font-medium text-slate-600 hover:bg-white/50";
+          }
+        });
+        
+        renderSimulations();
+      }
+
+      function renderSimulations() {
+        const container = document.getElementById('sim-main-box');
+        
+        if (activeSimTab === 'prog') {
+          // Simulation 1 logic
+          const challenge = CODE_CHALLENGES[activeChallengeIdx];
+          
+          let paletteBlocksHTML = AVAILABLE_BLOCKS.map(block => {
+            const added = workspaceBlocks.includes(block.id);
+            return `
+              <button ${added ? 'disabled' : ''} onclick="addBlockToWorkspace('${block.id}')" class="w-full text-left p-3 rounded-xl text-xs border border-transparent transition flex justify-between items-center ${block.color} ${added ? 'opacity-30 cursor-not-allowed scale-95' : 'hover:scale-[1.02] shadow-sm'}">
+                <span>${block.text}</span>
+                ${!added ? '<span class="text-[10px] bg-white/25 px-1.5 py-0.5 rounded">+ Adicionar</span>' : ''}
+              </button>
+            `;
+          }).join('');
+
+          let workspaceHTML = workspaceBlocks.length === 0 
+            ? `
+              <div class="m-auto text-center py-8 space-y-2">
+                <i data-lucide="smartphone" class="w-8 h-8 text-slate-300 mx-auto"></i>
+                <p class="text-xs text-slate-400 max-w-[200px] mx-auto leading-relaxed">
+                  Adiciona blocos de código à esquerda para estruturar o fluxo!
+                </p>
+              </div>
+            ` : workspaceBlocks.map((id, index) => {
+              const block = AVAILABLE_BLOCKS.find(b => b.id === id);
+              return `
+                <div class="p-3 rounded-xl text-xs flex items-center justify-between border ${block.color}">
+                  <span class="flex items-center gap-2">
+                    <span class="bg-black/10 px-1.5 py-0.5 rounded text-[10px]">#${index + 1}</span>
+                    <span>${block.text}</span>
+                  </span>
+                  <button onclick="removeBlockFromWorkspace('${id}')" class="text-[10px] bg-black/10 hover:bg-black/20 text-white rounded-full p-1 leading-none">✕</button>
+                </div>
+              `;
+            }).join('');
+
+          container.innerHTML = `
+            <div class="space-y-6">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-5">
+                <div>
+                  <span class="bg-indigo-50 text-indigo-600 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Criar e Inovar</span>
+                  <h3 class="text-lg font-bold mt-1.5">Programador de Apps por Blocos Lógicos</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label for="chal-select" class="text-xs font-semibold text-slate-500">Missão:</label>
+                  <select id="chal-select" onchange="switchChallenge(this.value)" class="bg-slate-50 border rounded-xl text-xs py-2 px-3">
+                    ${CODE_CHALLENGES.map((ch, idx) => `<option ${idx === activeChallengeIdx ? 'selected' : ''} value="${idx}">${ch.title}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <!-- Main sandbox cols -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Palette -->
+                <div class="lg:col-span-5 space-y-3">
+                  <p class="text-xs font-bold text-slate-420 uppercase">📦 Blocos Disponíveis</p>
+                  <div class="bg-slate-50 p-4 rounded-2xl space-y-2 max-h-[300px] overflow-y-auto">
+                    ${paletteBlocksHTML}
+                  </div>
+                </div>
+
+                <!-- Active Area -->
+                <div class="lg:col-span-4 space-y-3">
+                  <div class="flex justify-between items-center">
+                    <p class="text-xs font-bold text-slate-420 uppercase">🔄 Espaço de Trabalho</p>
+                    ${workspaceBlocks.length > 0 ? `<button onclick="clearWorkspace()" class="text-xs text-red-500">Limpar</button>` : ''}
+                  </div>
+                  <div class="bg-slate-100 rounded-2xl p-4 border-2 border-dashed min-h-[220px] flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">${workspaceHTML}</div>
+                    <button onclick="runSimulationAlgorithm()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 rounded-xl transition">
+                      Executar na App
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Phone preview mock -->
+                <div class="lg:col-span-3 flex flex-col items-center">
+                  <p class="text-xs font-bold text-slate-420 mb-3 uppercase">📱 Simulador Smartphone</p>
+                  <div id="sim-phone-screen" class="w-[170px] h-[340px] bg-slate-950 border-[6px] border-slate-800 rounded-[35px] relative shadow-lg flex flex-col justify-between p-3.5 text-slate-300">
+                    <div class="text-[9px] flex justify-between">
+                      <span>12:00</span>
+                      <span class="text-emerald-500">TIC 5G</span>
+                    </div>
+                    <div id="phone-inner" class="text-center space-y-2 my-auto">
+                      <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center mx-auto">
+                        <i data-lucide="smartphone" class="w-4 h-4 text-slate-400"></i>
+                      </div>
+                      <p class="text-[9px] text-slate-400">À espera de comandos...</p>
+                    </div>
+                    <div class="w-14 h-1 bg-slate-800 rounded-full mx-auto"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Output box -->
+              <div id="run-algorithm-feedback" class="hidden p-4 rounded-xl text-xs border flex gap-3">
+                <!-- output text -->
+              </div>
+            </div>
+          `;
+        } else if (activeSimTab === 'perm') {
+          // Simulation 2 App permissions auditor
+          const app = SIMULATED_APPS[currentPermAppIdx];
+          
+          let switchGroupHTML = app.permissions.map(p => {
+            const isAllowed = allowedPerms.includes(p.key);
+            return `
+              <div onclick="togglePermissionSwitch('${p.key}')" class="p-4 rounded-xl border transition flex items-center justify-between cursor-pointer ${
+                isAllowed ? 'bg-emerald-50 border-emerald-500/40 text-emerald-950 font-medium' : 'bg-white hover:bg-slate-50 text-slate-700'
+              }">
+                <div class="space-y-1">
+                  <p class="text-xs font-bold">${p.label}</p>
+                  <p class="text-[10px] text-slate-400 font-normal">Função alegada no telefone.</p>
+                </div>
+                <div class="w-11 h-6 rounded-full p-0.5 transition-colors duration-200 ${isAllowed ? 'bg-emerald-500' : 'bg-slate-300'} flex-shrink-0">
+                  <div class="w-5 h-5 rounded-full bg-white shadow transition-transform ${isAllowed ? 'translate-x-5' : 'translate-x-0'}"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          let reportHTML = '';
+          if (appChecked) {
+            let mistakesCount = 0;
+            app.permissions.forEach(p => {
+              const allowed = allowedPerms.includes(p.key);
+              if (p.isDangerous && allowed) mistakesCount++;
+              else if (!p.isDangerous && !allowed) mistakesCount++;
+            });
+            const score = Math.max(0, Math.round(((app.permissions.length - mistakesCount) / app.permissions.length) * 100));
+
+            reportHTML = `
+              <div class="bg-slate-50 p-5 rounded-2xl border space-y-4">
+                <div class="flex items-center gap-3 border-b pb-3">
+                  <span class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white ${score >= 100 ? 'bg-emerald-505 bg-emerald-500' : 'bg-rose-500'}">${score}%</span>
+                  <div>
+                    <h5 class="text-xs font-bold">Relatório do Auditor de Privacidade</h5>
+                    <p class="text-[10px] text-slate-400">Auditoria completa da app ${app.name}</p>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  ${app.permissions.map(p => {
+                    const allowed = allowedPerms.includes(p.key);
+                    const correct = (p.isDangerous && !allowed) || (!p.isDangerous && allowed);
+                    return `
+                      <div class="p-3 rounded-xl text-[11px] border ${correct ? 'bg-emerald-50 border-emerald-100 text-emerald-850' : 'bg-rose-50 border-rose-100 text-rose-850'}">
+                        <p class="font-bold">${p.label} — ${correct ? 'Análise Segura' : 'Decisão Arriscada'}</p>
+                        ${!correct && p.isDangerous ? `<p class="mt-1 text-slate-500">${p.warningText}</p>` : ''}
+                        ${correct && p.isDangerous ? '<p class="mt-1 text-slate-500">Excelente proteção! Detetaste que este pedido de permissão abusava da privacidade.</p>' : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          container.innerHTML = `
+            <div class="space-y-6">
+              <div class="flex justify-between items-center border-b pb-5">
+                <div>
+                  <span class="bg-emerald-50 text-emerald-600 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Segurança e Privacidade</span>
+                  <h3 class="text-lg font-bold mt-1.5">Auditor Dinâmico de Permissões Móveis</h3>
+                </div>
+                <span class="text-xs bg-slate-100 font-mono text-slate-500 px-3 py-1 rounded-full">App ${currentPermAppIdx + 1} de ${SIMULATED_APPS.length}</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Left profile -->
+                <div class="md:col-span-5 bg-slate-50 p-5 rounded-2xl border space-y-4">
+                  <div class="flex items-center gap-3">
+                    <span class="text-3xl bg-white p-2.5 rounded-2xl shadow-sm">${app.emoji}</span>
+                    <div>
+                      <h4 class="text-xs font-bold">${app.name}</h4>
+                      <p class="text-[10px] text-slate-420 font-medium">${app.category}</p>
+                    </div>
+                  </div>
+                  <p class="text-xs leading-relaxed text-slate-500 bg-white p-3 rounded-xl border border-slate-105">${app.description}</p>
+                  <p class="text-[10px] text-red-500 font-medium">Configura nos interruptores ao lado quais as funções que autorizas de forma segura.</p>
+                </div>
+
+                <!-- Right selectors -->
+                <div class="md:col-span-7 space-y-4">
+                  <p class="text-xs font-bold uppercase text-slate-420 leading-none">🔧 Painel de Interruptores:</p>
+                  <div class="space-y-2.5">${switchGroupHTML}</div>
+                  <div class="flex gap-3 pt-2">
+                    <button onclick="auditPermissions()" class="flex-grow bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3.5 rounded-xl transition shadow-sm">
+                      Concluir Auditoria
+                    </button>
+                    ${appChecked ? `<button onclick="nextPermApp()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs px-4 py-3 rounded-xl">Seguinte →</button>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              ${reportHTML}
+            </div>
+          `;
+        } else if (activeSimTab === 'news') {
+          // Simulation 3 Fake News detector
+          const article = SIMULATED_NEWS[currentNewsIdx];
+          
+          let actionButtonsHTML = !newsChecked 
+            ? `
+              <div class="flex flex-wrap gap-2.5 w-full">
+                <button onclick="checkNewsCredibility('fake')" class="flex-grow bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold py-3 px-4 rounded-xl transition">É FAKE NEWS / BOATO</button>
+                <button onclick="checkNewsCredibility('biased')" class="flex-grow bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold py-3 px-4 rounded-xl transition">APRESENTA VIÉS / PROPAGANDA</button>
+                <button onclick="checkNewsCredibility('credible')" class="flex-grow bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 px-4 rounded-xl transition">NOTÍCIA CREDÍVEL</button>
+              </div>
+            ` : `
+              <div class="w-full space-y-4">
+                <div class="p-4 rounded-xl text-xs ${newsFeedbackText.includes('Correto') ? 'bg-emerald-50 text-emerald-850 border border-emerald-100' : 'bg-rose-50 text-rose-850 border border-rose-100'}">
+                  <p class="font-bold">${newsFeedbackText}</p>
+                  <p class="mt-1.5 leading-relaxed text-slate-500">${article.critique}</p>
+                </div>
+                <button onclick="nextNewsArticle()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-3 px-6 rounded-xl transition">Próximo Caso →</button>
+              </div>
+            `;
+
+          container.innerHTML = `
+            <div class="space-y-6">
+              <div class="flex justify-between items-center border-b pb-5">
+                <div>
+                  <span class="bg-sky-50 text-sky-600 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Investigar e Pesquisar</span>
+                  <h3 class="text-lg font-bold mt-1.5">Investigador e Analisador de Fontes Informáticas</h3>
+                </div>
+                <span class="text-xs bg-slate-100 px-3 py-1 rounded-full">Caso ${currentPermAppIdx + 1} de ${SIMULATED_NEWS.length}</span>
+              </div>
+
+              <!-- Browser mockup -->
+              <div class="border rounded-2xl overflow-hidden bg-slate-100">
+                <div class="bg-slate-200 px-4 py-2 flex items-center gap-2">
+                  <div class="flex gap-1">
+                    <span class="w-2.5 h-2.5 bg-rose-400 rounded-full inline-block"></span>
+                    <span class="w-2.5 h-2.5 bg-yellow-400 rounded-full inline-block"></span>
+                    <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full inline-block"></span>
+                  </div>
+                  <div class="bg-white/80 rounded-lg px-3 py-1 text-[10px] text-slate-500 flex-grow max-w-sm ml-2 select-none">${article.url}</div>
+                </div>
+                
+                <div class="bg-white p-5 space-y-3">
+                  <h4 class="text-md font-bold text-slate-900 leading-snug">${article.title}</h4>
+                  <p class="text-xs text-slate-500 leading-relaxed bg-slate-50 p-4 rounded-xl italic">"${article.summary}"</p>
+                  
+                  <div class="grid grid-cols-2 gap-4 text-[10px] text-slate-420 pt-2 border-t font-mono">
+                    <p>✍️ Autor: ${article.author}</p>
+                    <p>📚 Citações/Referências: ${article.citations}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <p class="text-xs font-bold uppercase text-slate-420">Qual é o veredicto correto sobre este artigo?</p>
+                ${actionButtonsHTML}
+              </div>
+            </div>
+          `;
+        }
+        
+        lucide.createIcons();
+      }
+
+      // Simulation 1 logic engines
+      function switchChallenge(val) {
+        activeChallengeIdx = Number(val);
+        workspaceBlocks = [];
+        renderSimulations();
+      }
+
+      function addBlockToWorkspace(id) {
+        if (!workspaceBlocks.includes(id)) {
+          workspaceBlocks.push(id);
+          renderSimulations();
+        }
+      }
+
+      function removeBlockFromWorkspace(id) {
+        workspaceBlocks = workspaceBlocks.filter(b => b !== id);
+        renderSimulations();
+      }
+
+      function clearWorkspace() {
+        workspaceBlocks = [];
+        renderSimulations();
+      }
+
+      function runSimulationAlgorithm() {
+        const feedbackBox = document.getElementById('run-algorithm-feedback');
+        const chal = CODE_CHALLENGES[activeChallengeIdx];
+
+        if (workspaceBlocks.length === 0) {
+          feedbackBox.className = "p-4 rounded-xl text-xs bg-rose-50 border border-rose-100 text-rose-800 flex gap-3";
+          feedbackBox.innerHTML = `
+            <i data-lucide="alert-triangle" class="w-5 h-5 flex-shrink-0"></i>
+            <div><strong>Estrutura Vazia!</strong> Encaixa os blocos lógicos na área de trabalho.</div>
+          `;
+          feedbackBox.classList.remove('hidden');
+          lucide.createIcons();
+          return;
+        }
+
+        const perfect = workspaceBlocks.length === chal.solutionSequence.length && workspaceBlocks.every((val, i) => val === chal.solutionSequence[i]);
+        feedbackBox.classList.remove('hidden');
+
+        if (perfect) {
+          feedbackBox.className = "p-4 rounded-xl text-xs bg-emerald-50 border border-emerald-100 text-emerald-800 flex gap-3";
+          feedbackBox.innerHTML = `
+            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 text-emerald-500"></i>
+            <div><strong>Missão Completa!</strong> ${chal.successMessage}</div>
+          `;
+          
+          // Animate Simulated Phone
+          const inner = document.getElementById('phone-inner');
+          const screen = document.getElementById('sim-phone-screen');
+          
+          if (activeChallengeIdx === 0) {
+            screen.className = "w-[170px] h-[340px] bg-red-650 rounded-[35px] relative shadow-lg flex flex-col justify-between p-3.5 text-white bg-red-600 transition-all duration-300";
+            inner.innerHTML = `
+              <i data-lucide="alert-triangle" class="w-8 h-8 text-yellow-300 animate-bounce mx-auto"></i>
+              <p class="text-[9px] font-bold">ALERTA DE SEGURANÇA</p>
+              <p class="text-[8px] bg-black/30 p-1.5 rounded">Temperatura crítica ultrapassou 32ºC! Alarme sonoro Ativo.</p>
+            `;
+          } else {
+            screen.className = "w-[170px] h-[340px] bg-indigo-950 rounded-[35px] relative shadow-lg flex flex-col justify-between p-3.5 text-white transition-all duration-300";
+            inner.innerHTML = `
+              <i data-lucide="message-square" class="w-8 h-8 text-emerald-400 mx-auto animate-pulse"></i>
+              <p class="text-[9px] font-bold">SMS ANTIRROUBO</p>
+              <p class="text-[8px] bg-black/30 p-1.5 rounded">Telemóvel abanado! Coordenadas GPS enviadas em background.</p>
+            `;
+          }
+        } else {
+          feedbackBox.className = "p-4 rounded-xl text-xs bg-rose-50 border border-rose-100 text-rose-800 flex gap-3";
+          feedbackBox.innerHTML = `
+            <i data-lucide="alert-triangle" class="w-5 h-5 flex-shrink-0"></i>
+            <div><strong>Sequência Incorreta!</strong> Certifica-te de ordenar: 1. Evento, 2. Condição (Se), 3. Atuadores / Ações correspondentes.</div>
+          `;
+          
+          const inner = document.getElementById('phone-inner');
+          inner.innerHTML = `
+            <i data-lucide="x-circle" class="w-8 h-8 text-rose-500 mx-auto"></i>
+            <p class="text-[9px] font-bold text-rose-455">ERRO DE COMPILAÇÃO</p>
+          `;
+        }
+        lucide.createIcons();
+      }
+
+      // Simulation 2 permissions toggles
+      function togglePermissionSwitch(key) {
+        if (appChecked) return;
+        if (allowedPerms.includes(key)) {
+          allowedPerms = allowedPerms.filter(k => k !== key);
+        } else {
+          allowedPerms.push(key);
+        }
+        renderSimulations();
+      }
+
+      function auditPermissions() {
+        appChecked = true;
+        renderSimulations();
+      }
+
+      function nextPermApp() {
+        appChecked = false;
+        allowedPerms = [];
+        currentPermAppIdx = (currentPermAppIdx + 1) % SIMULATED_APPS.length;
+        renderSimulations();
+      }
+
+      // Simulation 3 fake news verifications
+      function checkNewsCredibility(val) {
+        newsChecked = true;
+        const article = SIMULATED_NEWS[currentNewsIdx];
+        if (val === article.type) {
+          newsFeedbackText = "🏆 Resposta Correta! Mapeaste a credibilidade perfeitamente.";
+        } else {
+          newsFeedbackText = "⚠️ Decisão Inadequada! Olha com detalhe para as pistas de autoria e domínio.";
+        }
+        renderSimulations();
+      }
+
+      function nextNewsArticle() {
+        newsChecked = false;
+        currentNewsIdx = (currentNewsIdx + 1) % SIMULATED_NEWS.length;
+        renderSimulations();
+      }
+
+      // ----------------- QUIZZES HUB -----------------
+      function renderQuizzesHub() {
+        const body = document.getElementById('quizzes-hub-body');
+        
+        if (activeQuizId === null) {
+          // Render list of quizzes
+          let itemsHTML = QUIZZES.map(q => {
+            const domain = DOMAINS.find(d => d.id === q.domainId);
+            const score = quizScores[q.id] !== undefined ? quizScores[q.id] : null;
+            
+            return `
+              <div class="bg-white border p-5 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-3xl">${q.emoji}</span>
+                    ${score !== null ? `<span class="bg-indigo-50 text-indigo-700 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full">Nota: ${score}%</span>` : ''}
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-905">${q.title}</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed mt-1">${q.description}</p>
+                  </div>
+                  <span class="inline-block bg-slate-50 text-slate-500 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase italic">${domain.title}</span>
+                </div>
+                <button onclick="startQuiz('${q.id}')" class="mt-4 w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs py-2.5 rounded-xl transition">
+                  Iniciar Teste
+                </button>
+              </div>
+            `;
+          }).join('');
+
+          body.innerHTML = `
+            <div class="space-y-3 text-left">
+              <h3 class="text-xl font-bold">Autoavaliação e Testes Curriculares</h3>
+              <p class="text-xs text-slate-500">Avalia o teu progresso. Os testes guardam a tua melhor pontuação localmente.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${itemsHTML}</div>
+          `;
+        } else {
+          // Render active quiz flow
+          const quiz = QUIZZES.find(q => q.id === activeQuizId);
+          const qst = quiz.questions[currentQuestionIdx];
+
+          let progressValue = Math.round((currentQuestionIdx / quiz.questions.length) * 100);
+
+          let footerActionHTML = !answerConfirmed 
+            ? `<button ${selectedOptionIdx === null ? 'disabled' : ''} onclick="confirmQuizAnswer()" class="bg-indigo-600 disabled:opacity-50 text-white font-bold text-xs px-6 py-3 rounded-xl transition">Confirmar Voto</button>`
+            : `<button onclick="nextQuizQuestion()" class="bg-indigo-650 text-white font-bold text-xs px-6 py-3 rounded-xl transition">${currentQuestionIdx < quiz.questions.length - 1 ? 'Seguinte Pergunta' : 'Finalizar Submissão'}</button>`;
+
+          body.innerHTML = `
+            <div class="max-w-xl mx-auto bg-white border p-6 rounded-3xl shadow-sm space-y-6">
+              <div class="flex items-center justify-between border-b pb-4">
+                <button onclick="abandonQuiz()" class="text-xs text-slate-500 hover:text-red-500">Abandonar Teste</button>
+                <span class="text-[10px] font-mono text-slate-400">Metas: ${currentQuestionIdx + 1} de ${quiz.questions.length}</span>
+              </div>
+
+              <!-- Bar indicators -->
+              <div class="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+                <div class="bg-indigo-600 h-full" style="width: ${progressValue}%"></div>
+              </div>
+
+              <div class="space-y-4">
+                <p class="text-xs text-indigo-500 font-bold uppercase tracking-wider">Múltipla Escolha</p>
+                <h4 class="text-sm font-bold text-slate-900 leading-snug">${qst.question}</h4>
+
+                <div class="space-y-2.5">
+                  ${qst.options.map((opt, oIdx) => {
+                    let cardClass = "border bg-white text-slate-800";
+                    if (selectedOptionIdx === oIdx && !answerConfirmed) cardClass = "border-indigo-500 bg-indigo-50/20 text-indigo-900";
+                    if (answerConfirmed) {
+                      if (oIdx === qst.correctIndex) cardClass = "border-emerald-500 bg-emerald-50 text-emerald-800 font-medium";
+                      else if (selectedOptionIdx === oIdx) cardClass = "border-rose-400 bg-rose-50 text-rose-800";
+                      else cardClass = "opacity-43 text-slate-400 bg-white border-slate-100";
+                    }
+                    return `
+                      <button ${answerConfirmed ? 'disabled' : ''} onclick="selectQuizOption(${oIdx})" class="w-full p-3.5 text-left text-xs rounded-xl border transition ${cardClass}">
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Answer explanation -->
+              ${answerConfirmed ? `
+                <div class="p-4 rounded-2xl text-xs ${selectedOptionIdx === qst.correctIndex ? 'bg-emerald-50 text-emerald-850' : 'bg-rose-50 text-rose-850'} border mt-2">
+                  <p class="font-bold">${selectedOptionIdx === qst.correctIndex ? 'Excelente! Correto.' : 'Oooops! Incorreto.'}</p>
+                  <p class="mt-1">${qst.explanation}</p>
+                </div>
+              ` : ''}
+
+              <!-- Actions -->
+              <div class="flex justify-end pt-4 border-t border-slate-50">${footerActionHTML}</div>
+            </div>
+          `;
+        }
+      }
+
+      function startQuiz(id) {
+        activeQuizId = id;
+        currentQuestionIdx = 0;
+        selectedOptionIdx = null;
+        answerConfirmed = false;
+        correctAnswersCount = 0;
+        renderQuizzesHub();
+      }
+
+      function selectQuizOption(idx) {
+        selectedOptionIdx = idx;
+        renderQuizzesHub();
+      }
+
+      function confirmQuizAnswer() {
+        if (selectedOptionIdx === null) return;
+        answerConfirmed = true;
+        const quiz = QUIZZES.find(q => q.id === activeQuizId);
+        const qst = quiz.questions[currentQuestionIdx];
+        if (selectedOptionIdx === qst.correctIndex) {
+          correctAnswersCount++;
+        }
+        renderQuizzesHub();
+      }
+
+      function nextQuizQuestion() {
+        const quiz = QUIZZES.find(q => q.id === activeQuizId);
+        if (currentQuestionIdx < quiz.questions.length - 1) {
+          currentQuestionIdx++;
+          selectedOptionIdx = null;
+          answerConfirmed = false;
+          renderQuizzesHub();
+        } else {
+          // Finished
+          const finalScore = Math.round((correctAnswersCount / quiz.questions.length) * 100);
+          const best = quizScores[quiz.id] !== undefined ? quizScores[quiz.id] : 0;
+          quizScores[quiz.id] = Math.max(best, finalScore);
+          saveProgress();
+
+          const body = document.getElementById('quizzes-hub-body');
+          body.innerHTML = `
+            <div class="max-w-xl mx-auto bg-white border p-8 rounded-3xl shadow-sm text-center space-y-6">
+              <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto text-3xl">🏆</div>
+              <div class="space-y-1">
+                <h4 class="text-md font-bold">Teste De Autoavaliação Concluído!</h4>
+                <p class="text-xs text-slate-500">Mapeaste o estudo do domínio com sucesso.</p>
+              </div>
+
+              <div class="p-4 bg-slate-50 border max-w-[170px] rounded-2xl mx-auto">
+                <p class="text-3xl font-extrabold text-indigo-700">${correctAnswersCount} / ${quiz.questions.length}</p>
+                <p class="text-[9px] font-mono text-slate-400 mt-1 uppercase">Aproveitamento: ${finalScore}%</p>
+              </div>
+
+              ${finalScore >= 80 ? '<p class="text-xs text-emerald-600 font-semibold">Excelente! Estás de rumo para nota Excelente no exame escolar.</p>' : '<p class="text-xs text-slate-500">Estudar sumários adicionais ajuda! Volta à lição teórica para revisar.</p>'}
+
+              <button onclick="abandonQuiz()" class="bg-indigo-600 text-white font-bold text-xs px-6 py-3 rounded-xl transition">Voltar aos Testes</button>
+            </div>
+          `;
+        }
+      }
+
+      function abandonQuiz() {
+        activeQuizId = null;
+        renderQuizzesHub();
+      }
+
+      // ----------------- GLOSSARY RESOURCE SEARCH -----------------
+      function renderGlossary() {
+        const query = document.getElementById('glossary-search').value.toLowerCase();
+        const container = document.getElementById('glossary-results');
+
+        const filtered = GLOSSARY_TERMS.filter(item => 
+          item.term.toLowerCase().includes(query) || 
+          item.definition.toLowerCase().includes(query)
+        );
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-6">Nenhum termo técnico encontrado. Tenta outra palavra.</p>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(item => `
+          <div class="p-3.5 bg-slate-50 border border-slate-105 rounded-xl">
+            <strong class="text-slate-900 text-xs font-bold leading-none flex items-center gap-1.5 mb-1">
+              <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></span> ${item.term}
+            </strong>
+            <p class="text-slate-500 text-[11px] leading-relaxed pl-3">${item.definition}</p>
+          </div>
+        `).join('');
+      }
+
+      // ----------------- CITATION GENERATOR -----------------
+      function updateCitation() {
+        const aut = document.getElementById('input-author').value || "[Autor]";
+        const yr = document.getElementById('input-year').value || "2026";
+        const ttl = document.getElementById('input-title').value || "[Título do Artigo]";
+        const st = document.getElementById('input-site').value || "[Nome do Site]";
+        const link = document.getElementById('input-url').value || "[Diretório URL]";
+
+        const box = document.getElementById('citation-rendered-container');
+        const text = document.getElementById('citation-result-text');
+
+        if (aut !== "[Autor]" || ttl !== "[Título do Artigo]") {
+          box.classList.remove('hidden');
+          const citation = `${aut}. (${yr}). *${ttl}.* obtido de ${st}: ${link}`;
+          text.innerText = citation;
+        } else {
+          box.classList.add('hidden');
+        }
+      }
+
+      function copyCitationToClipboard() {
+        const text = document.getElementById('citation-result-text').innerText;
+        navigator.clipboard.writeText(text);
+        
+        const toast = document.getElementById('citation-copied-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2000);
+      }
+    </script>
+
+  </body>
+</html>

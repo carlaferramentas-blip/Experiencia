@@ -1,0 +1,6 @@
+{
+  "name": "Plataforma de TIC 9.º Ano",
+  "description": "Plataforma educativa com áreas de estudo, questionários interativos e simulações práticas para a disciplina de TIC do 9.º ano baseada nas Aprendizagens Essenciais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
